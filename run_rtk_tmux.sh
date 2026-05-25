@@ -10,7 +10,6 @@ tmux new-session -d -s $SESSION
 
 # Pane 1: GPS Bridge
 tmux send-keys -t $SESSION "
-source /opt/ros/humble/setup.bash;
 source ~/ros2_ws/install/setup.bash;
 echo 'GPS Bridge';
 ros2 run gps_rtk_pkg gps_bridge
@@ -19,7 +18,6 @@ ros2 run gps_rtk_pkg gps_bridge
 # Split horizontally → Pane 2 (NTRIP)
 tmux split-window -h
 tmux send-keys "
-source /opt/ros/humble/setup.bash;
 source ~/ros2_ws/install/setup.bash;
 echo 'NTRIP Client';
 ros2 launch ntrip_client ntrip_client_launch.py \
@@ -38,7 +36,6 @@ tmux select-pane -t 0
 # Split vertically → Pane 3 (GPS Fix)
 tmux split-window -v
 tmux send-keys "
-source /opt/ros/humble/setup.bash;
 source ~/ros2_ws/install/setup.bash;
 echo 'GPS Fix';
 ros2 run gps_rtk_pkg gps_fix_node
@@ -50,7 +47,6 @@ tmux select-pane -t 1
 # Split vertically → Pane 4 (GPS XY)
 tmux split-window -v
 tmux send-keys "
-source /opt/ros/humble/setup.bash;
 source ~/ros2_ws/install/setup.bash;
 echo 'GPS XY';
 ros2 run gps_rtk_pkg gps_xy_node
@@ -59,7 +55,6 @@ ros2 run gps_rtk_pkg gps_xy_node
 # Bottom full-width pane → RTK status
 tmux new-window -t $SESSION -n "RTK Status"
 tmux send-keys "
-source /opt/ros/humble/setup.bash;
 source ~/ros2_ws/install/setup.bash;
 echo 'RTK Status (GGA)';
 while true; do
